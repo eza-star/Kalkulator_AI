@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgroFuzzy AI - Rekomendasi Pemupukan Padi{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block head %}{% endblock %}
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <a href="/" class="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                            AgroFuzzy <span class="text-xs bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full border border-emerald-300">FIS v2.0</span>
+                        </a>
+                        <p class="text-[11px] text-slate-500 hidden sm:block">AI Reasoning for Precision Rice Fertilization</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="/" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.path == '/' %}bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/60{% else %}text-slate-600 hover:text-emerald-600 hover:bg-slate-100{% endif %}">
+                        <i data-lucide="sliders" class="w-4 h-4 inline mr-1.5"></i>Kalkulator Dosis
+                    </a>
+                    <a href="/evaluation" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.path == '/evaluation' %}bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/60{% else %}text-slate-600 hover:text-emerald-600 hover:bg-slate-100{% endif %}">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4 inline mr-1.5"></i>Evaluasi Model
+                    </a>
+                    <a href="/about" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.path == '/about' %}bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/60{% else %}text-slate-600 hover:text-emerald-600 hover:bg-slate-100{% endif %}">
+                        <i data-lucide="book-open" class="w-4 h-4 inline mr-1.5"></i>Dokumentasi Ilmiah
+                    </a>
+                </div>
+
+                <!-- Status indicator & GitHub / API badge -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden lg:flex items-center gap-2 text-xs text-slate-500 bg-slate-100 py-1.5 px-3 rounded-full border border-slate-200">
+                        <span class="pulse-green"></span>
+                        <span class="font-mono text-slate-700">FIS Engine Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-sm text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <i data-lucide="leaf" class="w-4 h-4 text-emerald-600"></i>
+                <p>Implementasi Fuzzy Inference System (Mamdani & Sugeno) untuk Penentuan Dosis Pupuk Tanaman Padi.</p>
+            </div>
+            <p class="text-xs text-slate-400 font-mono">Kategori AI: Reasoning (Knowledge Representation & Fuzzy Logic)</p>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

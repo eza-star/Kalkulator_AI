@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi & Pengukuran Kinerja Model AI - AgroFuzzy FIS{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="w-6 h-6 text-emerald-600"></i>
+                Evaluasi & Pengukuran Kinerja Model AI
+            </h1>
+            <p class="text-sm text-slate-500 mt-1">Benchmark kuantitatif terhadap dataset 20 skenario berbasis kepakaran agronomi Kementan/BPTP.</p>
+        </div>
+        <button onclick="runEvaluation()" id="eval_btn" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-5 rounded-xl shadow-md shadow-emerald-600/25 transition">
+            <i data-lucide="play-circle" class="w-4 h-4"></i>
+            Jalankan Evaluasi
+        </button>
+    </div>
+
+    <!-- Metric Summary Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium uppercase tracking-wide">Dataset Skenario</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-1" id="metric_total">20</div>
+            <div class="text-xs text-slate-400 mt-1">Lokasi Sawah Indonesia</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium uppercase tracking-wide">Mamdani MAE Rata-rata</div>
+            <div class="text-3xl font-extrabold text-amber-700 mt-1 font-mono" id="metric_mamdani_mae">-</div>
+            <div class="text-xs text-slate-400 mt-1">kg/ha (± dosis pupuk)</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium uppercase tracking-wide">Sugeno MAE Rata-rata</div>
+            <div class="text-3xl font-extrabold text-purple-700 mt-1 font-mono" id="metric_sugeno_mae">-</div>
+            <div class="text-xs text-slate-400 mt-1">kg/ha (lebih cepat 20x)</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium uppercase tracking-wide">Korelasi Global Mamdani</div>
+            <div class="text-3xl font-extrabold text-emerald-700 mt-1 font-mono" id="metric_mamdani_corr">-</div>
+            <div class="text-xs text-slate-400 mt-1">Pearson r vs benchmark pakar</div>
+        </div>
+    </div>
+
+    <!-- Comparison Chart Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart: MAE per Variabel -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <i data-lucide="bar-chart-2" class="w-4 h-4 text-amber-600"></i>
+                Mean Absolute Error (MAE) per Variabel Output
+            </h3>
+            <div class="h-56">
+                <canvas id="maeChart"></canvas>
+            </div>
+        </div>
+        <!-- Chart: Latency -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <i data-lucide="timer" class="w-4 h-4 text-teal-600"></i>
+                Latensi Inferensi (ms) & Throughput Sistem
+            </h3>
+            <div class="h-56">
+                <canvas id="latencyChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Per-Var Metric Table (Mamdani vs Sugeno) -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2 pb-3 border-b border-slate-100">
+            <i data-lucide="table" class="w-5 h-5 text-indigo-600"></i>
+            Tabel Metrik Evaluasi Komprehensif (Mamdani vs Sugeno)
+        </h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                        <th class="px-3 py-2.5 text-left">Variabel</th>
+                        <th class="px-3 py-2.5 text-center" colspan="4">Mamdani (Centroid)</th>
+                        <th class="px-3 py-2.5 text-center" colspan="4">Sugeno (Weighted Avg)</th>
+                    </tr>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-medium">
+                        <th class="px-3 py-2 text-left">Output</th>
+                        <th class="px-3 py-2 text-center">MAE</th>
+                        <th class="px-3 py-2 text-center">RMSE</th>
+                        <th class="px-3 py-2 text-center">MAPE %</th>
+                        <th class="px-3 py-2 text-center">Corr r</th>
+                        <th class="px-3 py-2 text-center">MAE</th>
+                        <th class="px-3 py-2 text-center">RMSE</th>
+                        <th class="px-3 py-2 text-center">MAPE %</th>
+                        <th class="px-3 py-2 text-center">Corr r</th>
+                    </tr>
+                </thead>
+                <tbody id="metric_tbody" class="divide-y divide-slate-100">
+                    <tr><td colspan="9" class="text-center py-6 text-slate-400">Tekan tombol "Jalankan Evaluasi" untuk memulai pengukuran.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Detailed Scenario Comparison -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2 pb-3 border-b border-slate-100">
+            <i data-lucide="list-check" class="w-5 h-5 text-emerald-600"></i>
+            Detail Perbandingan Skenario Nyata
+        </h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                        <th class="px-3 py-2 text-left">ID</th>
+                        <th class="px-3 py-2 text-left">Lokasi</th>
+                        <th class="px-3 py-2 text-center" colspan="4">Pakar (Benchmark)</th>
+                        <th class="px-3 py-2 text-center" colspan="4">Mamdani FIS</th>
+                        <th class="px-3 py-2 text-center" colspan="4">Sugeno FIS</th>
+                    </tr>
+                    <tr class="bg-slate-50 border-b border-slate-100 text-slate-500 text-[11px]">
+                        <th class="px-3 py-1" colspan="2"></th>
+                        <th class="px-2 py-1">U</th><th class="px-2 py-1">S</th><th class="px-2 py-1">K</th><th class="px-2 py-1">D</th>
+                        <th class="px-2 py-1">U</th><th class="px-2 py-1">S</th><th class="px-2 py-1">K</th><th class="px-2 py-1">D</th>
+                        <th class="px-2 py-1">U</th><th class="px-2 py-1">S</th><th class="px-2 py-1">K</th><th class="px-2 py-1">D</th>
+                    </tr>
+                </thead>
+                <tbody id="comparison_tbody" class="divide-y divide-slate-100">
+                    <tr><td colspan="14" class="text-center py-6 text-slate-400">Memuat data evaluasi...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2">Keterangan: U=Urea, S=SP-36, K=KCl, D=Dolomit (semua dalam kg/ha)</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let maeChartInst = null;
+let latencyChartInst = null;
+
+async function runEvaluation() {
+    const btn = document.getElementById('eval_btn');
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg> Memproses...`;
+
+    try {
+        const resp = await fetch('/api/evaluate');
+        const json = await resp.json();
+        const report = json.report;
+
+        document.getElementById('metric_total').textContent = report.total_scenarios;
+        document.getElementById('metric_mamdani_mae').textContent = report.mamdani.overall_mae.toFixed(2);
+        document.getElementById('metric_sugeno_mae').textContent = report.sugeno.overall_mae.toFixed(2);
+        document.getElementById('metric_mamdani_corr').textContent = report.mamdani.global_correlation.toFixed(4);
+
+        renderMaeChart(report);
+        renderLatencyChart(report);
+        renderMetricTable(report);
+        renderComparisonTable(report.comparisons);
+    } catch (e) {
+        console.error('Evaluation failed:', e);
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = `<i data-lucide="play-circle" class="w-4 h-4"></i> Jalankan Ulang Evaluasi`;
+    lucide.createIcons();
+}
+
+function renderMaeChart(report) {
+    const ctx = document.getElementById('maeChart').getContext('2d');
+    if (maeChartInst) maeChartInst.destroy();
+    const labels = ['Urea', 'SP-36', 'KCl', 'Dolomit'];
+    const keys = ['urea', 'sp36', 'kcl', 'dolomite'];
+    maeChartInst = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: 'MAE Mamdani (kg/ha)',
+                    data: keys.map(k => report.mamdani.by_variable[k].mae),
+                    backgroundColor: 'rgba(245,158,11,0.75)',
+                    borderColor: 'rgb(245,158,11)',
+                    borderWidth: 2, borderRadius: 6,
+                },
+                {
+                    label: 'MAE Sugeno (kg/ha)',
+                    data: keys.map(k => report.sugeno.by_variable[k].mae),
+                    backgroundColor: 'rgba(139,92,246,0.75)',
+                    borderColor: 'rgb(139,92,246)',
+                    borderWidth: 2, borderRadius: 6,
+                }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, title: { display: true, text: 'MAE (kg/ha)' }, grid: { color: '#f1f5f9' } } },
+            plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } }
+        }
+    });
+}
+
+function renderLatencyChart(report) {
+    const ctx = document.getElementById('latencyChart').getContext('2d');
+    if (latencyChartInst) latencyChartInst.destroy();
+    const maLat = report.mamdani.latency;
+    const suLat = report.sugeno.latency;
+    latencyChartInst = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Rata-rata', 'Minimum', 'Maksimum'],
+            datasets: [
+                {
+                    label: 'Mamdani (ms)',
+                    data: [maLat.mean_ms, maLat.min_ms, maLat.max_ms],
+                    backgroundColor: 'rgba(245,158,11,0.75)',
+                    borderColor: 'rgb(245,158,11)', borderWidth: 2, borderRadius: 6,
+                },
+                {
+                    label: 'Sugeno (ms)',
+                    data: [suLat.mean_ms, suLat.min_ms, suLat.max_ms],
+                    backgroundColor: 'rgba(16,185,129,0.75)',
+                    borderColor: 'rgb(16,185,129)', borderWidth: 2, borderRadius: 6,
+                }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, title: { display: true, text: 'Waktu (ms)' }, grid: { color: '#f1f5f9' } } },
+            plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } }
+        }
+    });
+}
+
+function renderMetricTable(report) {
+    const keys = ['urea', 'sp36', 'kcl', 'dolomite'];
+    const names = ['Urea (N)', 'SP-36 (P)', 'KCl (K)', 'Dolomit'];
+    const tbody = document.getElementById('metric_tbody');
+    tbody.innerHTML = keys.map((k, i) => {
+        const m = report.mamdani.by_variable[k];
+        const s = report.sugeno.by_variable[k];
+        const betterMAE = m.mae <= s.mae;
+        return `
+        <tr class="hover:bg-slate-50">
+            <td class="px-3 py-2.5 font-semibold text-slate-700">${names[i]}</td>
+            <td class="px-3 py-2.5 text-center font-mono ${betterMAE ? 'text-emerald-700 font-bold' : 'text-slate-700'}">${m.mae}</td>
+            <td class="px-3 py-2.5 text-center font-mono text-slate-700">${m.rmse}</td>
+            <td class="px-3 py-2.5 text-center font-mono text-slate-700">${m.mape.toFixed(1)}%</td>
+            <td class="px-3 py-2.5 text-center font-mono text-slate-700">${m.pearson_r}</td>
+            <td class="px-3 py-2.5 text-center font-mono ${!betterMAE ? 'text-emerald-700 font-bold' : 'text-slate-700'}">${s.mae}</td>
+            <td class="px-3 py-2.5 text-center font-mono text-slate-700">${s.rmse}</td>
+            <td class="px-3 py-2.5 text-center font-mono text-slate-700">${s.mape.toFixed(1)}%</td>
+            <td class="px-3 py-2.5 text-center font-mono text-slate-700">${s.pearson_r}</td>
+        </tr>`;
+    }).join('');
+}
+
+function renderComparisonTable(comparisons) {
+    const tbody = document.getElementById('comparison_tbody');
+    tbody.innerHTML = comparisons.map(cmp => {
+        function colCell(val, ref) {
+            const diff = Math.abs(val - ref);
+            const pct = ref > 10 ? (diff / ref) * 100 : diff;
+            const cls = pct <= 10 ? 'text-emerald-700 font-semibold' : (pct <= 20 ? 'text-amber-700' : 'text-red-600');
+            return `<td class="px-2 py-2 text-center font-mono ${cls}">${val}</td>`;
+        }
+        return `
+        <tr class="hover:bg-slate-50">
+            <td class="px-3 py-2 font-mono text-[11px] font-bold text-slate-500">${cmp.id}</td>
+            <td class="px-3 py-2 text-slate-700 max-w-[140px] truncate" title="${cmp.location}">${cmp.location.split(',')[0]}</td>
+            <td class="px-2 py-2 text-center font-mono text-slate-800">${cmp.expert.urea}</td>
+            <td class="px-2 py-2 text-center font-mono text-slate-800">${cmp.expert.sp36}</td>
+            <td class="px-2 py-2 text-center font-mono text-slate-800">${cmp.expert.kcl}</td>
+            <td class="px-2 py-2 text-center font-mono text-slate-800">${cmp.expert.dolomite}</td>
+            ${colCell(cmp.mamdani.urea, cmp.expert.urea)}
+            ${colCell(cmp.mamdani.sp36, cmp.expert.sp36)}
+            ${colCell(cmp.mamdani.kcl, cmp.expert.kcl)}
+            ${colCell(cmp.mamdani.dolomite, cmp.expert.dolomite)}
+            ${colCell(cmp.sugeno.urea, cmp.expert.urea)}
+            ${colCell(cmp.sugeno.sp36, cmp.expert.sp36)}
+            ${colCell(cmp.sugeno.kcl, cmp.expert.kcl)}
+            ${colCell(cmp.sugeno.dolomite, cmp.expert.dolomite)}
+        </tr>`;
+    }).join('');
+}
+
+window.addEventListener('DOMContentLoaded', runEvaluation);
+</script>
+{% endblock %}

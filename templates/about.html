@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+{% block title %}Dokumentasi Ilmiah - AgroFuzzy FIS{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+    <!-- Page Header -->
+    <div class="text-center py-8">
+        <div class="inline-flex items-center justify-center w-14 h-14 bg-emerald-100 rounded-2xl mb-4">
+            <i data-lucide="book-open" class="w-7 h-7 text-emerald-700"></i>
+        </div>
+        <h1 class="text-3xl font-extrabold text-slate-900">Dokumentasi Ilmiah</h1>
+        <p class="mt-2 text-base text-slate-500">Fuzzy Inference System (FIS) untuk Rekomendasi Dosis Pupuk Padi</p>
+        <div class="flex flex-wrap justify-center gap-2 mt-4">
+            <span class="text-xs bg-indigo-50 text-indigo-700 font-semibold px-3 py-1 rounded-full border border-indigo-200">AI Reasoning · Kategori 2</span>
+            <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-3 py-1 rounded-full border border-emerald-200">Implementasi Full-Stack</span>
+            <span class="text-xs bg-amber-50 text-amber-700 font-semibold px-3 py-1 rounded-full border border-amber-200">Multi-Output Fuzzy Controller</span>
+        </div>
+    </div>
+
+    <!-- Section 1: Deskripsi Proyek -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-6 h-6 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold flex items-center justify-center">1</span>
+            Latar Belakang & Deskripsi Proyek
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            Pemupukan berimbang pada tanaman padi sawah (<em>Oryza sativa L.</em>) merupakan faktor krusial dalam produktivitas pertanian nasional. Rekomendasi dosis pupuk yang tepat memerlukan pertimbangan <strong>interaksi non-linear multi-variabel</strong>: pH tanah, kelembapan lengas, dan status hara N-P-K, yang sulit dimodelkan secara akurat dengan metode linier konvensional.
+        </p>
+        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            Sistem ini mengimplementasikan <strong>Fuzzy Inference System (FIS) algoritma AI kategori Reasoning</strong> yang memanfaatkan penalaran berbasis aturan pakar agronomi untuk menghasilkan rekomendasi dosis empat jenis pupuk: Urea (N), SP-36 (P), KCl (K), dan Kapur Dolomit.
+        </p>
+        <div class="mt-4 p-4 bg-indigo-50/70 rounded-xl border border-indigo-200/60">
+            <p class="text-xs font-mono text-indigo-800">
+                Kategori AI: <strong>Reasoning</strong> → <strong>Fuzzy Logic & Knowledge Representation</strong><br/>
+                Metode: Mamdani FIS (Centroid) + Sugeno Zero-Order FIS (Weighted Average)<br/>
+                Input: pH Tanah (3–9), Kelembapan (0–100%), N (0–100%), P (0–60 ppm), K (0–60 ppm)<br/>
+                Output: Urea (0–400 kg/ha), SP-36 (0–200 kg/ha), KCl (0–150 kg/ha), Dolomit (0–1500 kg/ha)
+            </p>
+        </div>
+    </div>
+
+    <!-- Section 2: Keunikan Algoritma AI -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-6 h-6 bg-amber-100 text-amber-700 rounded-full text-xs font-bold flex items-center justify-center">2</span>
+            Keunikan & Keunggulan Algoritma FIS
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 bg-amber-50/50 rounded-xl border border-amber-200">
+                <h3 class="font-bold text-amber-900 text-sm flex items-center gap-2 mb-2">
+                    <i data-lucide="zap" class="w-4 h-4"></i> Penalaran Linguistik
+                </h3>
+                <p class="text-xs text-amber-800 leading-relaxed">
+                    FIS meniru cara pakar agronomi berpikir menggunakan variabel linguistik ("masam", "lembap", "rendah") daripada angka pasti. Hal ini membuat sistem dapat beroperasi meski data sensor tidak sempurna atau mengandung ketidakpastian.
+                </p>
+            </div>
+            <div class="p-4 bg-emerald-50/50 rounded-xl border border-emerald-200">
+                <h3 class="font-bold text-emerald-900 text-sm flex items-center gap-2 mb-2">
+                    <i data-lucide="eye" class="w-4 h-4"></i> Explainable AI (XAI) Alami
+                </h3>
+                <p class="text-xs text-emerald-800 leading-relaxed">
+                    Berbeda dengan Deep Learning (black-box), setiap keputusan FIS dapat ditelusuri secara transparan melalui jejak aturan yang aktif (fired rules). Petani dan penyuluh pertanian dapat memahami MENGAPA dosis tertentu direkomendasikan.
+                </p>
+            </div>
+            <div class="p-4 bg-sky-50/50 rounded-xl border border-sky-200">
+                <h3 class="font-bold text-sky-900 text-sm flex items-center gap-2 mb-2">
+                    <i data-lucide="git-branch" class="w-4 h-4"></i> Tanpa Data Pelatihan
+                </h3>
+                <p class="text-xs text-sky-800 leading-relaxed">
+                    FIS menggunakan pengetahuan pakar domain (expert knowledge engineering) sehingga tidak memerlukan ribuan data berlabel untuk melatih model. Sangat efektif untuk domain pertanian di mana data terstruktur masih terbatas.
+                </p>
+            </div>
+            <div class="p-4 bg-purple-50/50 rounded-xl border border-purple-200">
+                <h3 class="font-bold text-purple-900 text-sm flex items-center gap-2 mb-2">
+                    <i data-lucide="layers" class="w-4 h-4"></i> Multi-Output Controller
+                </h3>
+                <p class="text-xs text-purple-800 leading-relaxed">
+                    Satu siklus inferensi menghasilkan rekomendasi untuk 4 jenis pupuk sekaligus dengan mempertimbangkan interaksi sinergistik antara N, P, K, dan pH. Ini melampaui pendekatan single-output yang banyak digunakan di literatur sebelumnya.
+                </p>
+            </div>
+            <div class="p-4 bg-teal-50/50 rounded-xl border border-teal-200">
+                <h3 class="font-bold text-teal-900 text-sm flex items-center gap-2 mb-2">
+                    <i data-lucide="compare" class="w-4 h-4"></i> Dual-Method Architecture
+                </h3>
+                <p class="text-xs text-teal-800 leading-relaxed">
+                    Sistem menyediakan dua mesin inferensi — <strong>Mamdani</strong> (representasi fuzzy area, akurasi tinggi untuk sistem pakar) dan <strong>Sugeno</strong> (output singleton, 20x lebih cepat cocok untuk IoT/edge computing), yang dapat dibandingkan langsung.
+                </p>
+            </div>
+            <div class="p-4 bg-rose-50/50 rounded-xl border border-rose-200">
+                <h3 class="font-bold text-rose-900 text-sm flex items-center gap-2 mb-2">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Robust terhadap Noise Input
+                </h3>
+                <p class="text-xs text-rose-800 leading-relaxed">
+                    Fungsi keanggotaan fuzzy secara alami meredam efek kesalahan sensor (noise) karena perubahan kecil nilai input hanya menggeser derajat keanggotaan secara bertahap, bukan menghasilkan perubahan diskontinyu pada output.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Arsitektur FIS Pipeline -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900 mb-5 flex items-center gap-2">
+            <span class="w-6 h-6 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold flex items-center justify-center">3</span>
+            Arsitektur Pipeline Mamdani FIS
+        </h2>
+        <!-- ASCII Pipeline Diagram rendered as styled steps -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 overflow-x-auto">
+            <div class="flex-1 text-center p-3 bg-blue-50 rounded-xl border border-blue-200 min-w-[110px]">
+                <div class="text-xl mb-1">🌡️</div>
+                <div class="text-xs font-bold text-blue-800">1. INPUT</div>
+                <div class="text-[11px] text-blue-600 mt-0.5">Nilai Tegas<br/>(Crisp Values)</div>
+            </div>
+            <div class="text-slate-400 text-lg font-mono hidden sm:block">→</div>
+            <div class="flex-1 text-center p-3 bg-indigo-50 rounded-xl border border-indigo-200 min-w-[110px]">
+                <div class="text-xl mb-1">〰️</div>
+                <div class="text-xs font-bold text-indigo-800">2. FUZZIFIKASI</div>
+                <div class="text-[11px] text-indigo-600 mt-0.5">Konversi ke<br/>Derajat µ(x)</div>
+            </div>
+            <div class="text-slate-400 text-lg font-mono hidden sm:block">→</div>
+            <div class="flex-1 text-center p-3 bg-purple-50 rounded-xl border border-purple-200 min-w-[110px]">
+                <div class="text-xl mb-1">🔗</div>
+                <div class="text-xs font-bold text-purple-800">3. INFERENSI</div>
+                <div class="text-[11px] text-purple-600 mt-0.5">Evaluasi Rules<br/>MIN (T-norm)</div>
+            </div>
+            <div class="text-slate-400 text-lg font-mono hidden sm:block">→</div>
+            <div class="flex-1 text-center p-3 bg-amber-50 rounded-xl border border-amber-200 min-w-[110px]">
+                <div class="text-xl mb-1">📐</div>
+                <div class="text-xs font-bold text-amber-800">4. AGREGASI</div>
+                <div class="text-[11px] text-amber-600 mt-0.5">Gabung Output<br/>MAX (S-norm)</div>
+            </div>
+            <div class="text-slate-400 text-lg font-mono hidden sm:block">→</div>
+            <div class="flex-1 text-center p-3 bg-emerald-50 rounded-xl border border-emerald-200 min-w-[110px]">
+                <div class="text-xl mb-1">🎯</div>
+                <div class="text-xs font-bold text-emerald-800">5. DEFUZZ</div>
+                <div class="text-[11px] text-emerald-600 mt-0.5">Centroid<br/>→ Nilai Tegas</div>
+            </div>
+        </div>
+
+        <div class="mt-5 p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 font-mono leading-relaxed">
+            <strong>Operator Konjungsi (AND):</strong> T-norm MIN &emsp; <strong>Operator Disjungsi (OR):</strong> S-norm MAX<br/>
+            <strong>Implikasi Mamdani:</strong> Pemotongan (Clipping) MIN(α, µ_B(y)) &emsp; <strong>Defuzzifikasi:</strong> Centroid = ∫y·µ(y)dy / ∫µ(y)dy
+        </div>
+    </div>
+
+    <!-- Section 4: Tech Stack -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-6 h-6 bg-teal-100 text-teal-700 rounded-full text-xs font-bold flex items-center justify-center">4</span>
+            Arsitektur Sistem & Technology Stack
+        </h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <div class="text-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <div class="text-2xl mb-1">🐍</div>
+                <div class="text-xs font-bold text-slate-800">Python 3.10</div>
+                <div class="text-[11px] text-slate-500">FIS Engine</div>
+            </div>
+            <div class="text-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <div class="text-2xl mb-1">🌶️</div>
+                <div class="text-xs font-bold text-slate-800">Flask 3.1</div>
+                <div class="text-[11px] text-slate-500">Web App & REST API</div>
+            </div>
+            <div class="text-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <div class="text-2xl mb-1">📊</div>
+                <div class="text-xs font-bold text-slate-800">Chart.js</div>
+                <div class="text-[11px] text-slate-500">Visualisasi Fuzzy</div>
+            </div>
+            <div class="text-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <div class="text-2xl mb-1">💨</div>
+                <div class="text-xs font-bold text-slate-800">Tailwind CSS</div>
+                <div class="text-[11px] text-slate-500">UI Framework</div>
+            </div>
+            <div class="text-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <div class="text-2xl mb-1">🔢</div>
+                <div class="text-xs font-bold text-slate-800">NumPy</div>
+                <div class="text-[11px] text-slate-500">Komputasi Numerik</div>
+            </div>
+        </div>
+
+        <!-- Endpoints -->
+        <div class="mt-5">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">REST API Endpoints</h3>
+            <div class="space-y-2">
+                <div class="flex items-center gap-3 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200 font-mono">
+                    <span class="bg-blue-500 text-white px-2 py-0.5 rounded text-[10px] font-bold">POST</span>
+                    <span class="text-slate-700">/api/predict</span>
+                    <span class="text-slate-400 ml-auto">Inferensi FIS untuk parameter tanah → rekomendasi dosis</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200 font-mono">
+                    <span class="bg-emerald-500 text-white px-2 py-0.5 rounded text-[10px] font-bold">GET</span>
+                    <span class="text-slate-700">/api/variables</span>
+                    <span class="text-slate-400 ml-auto">Data kurva fungsi keanggotaan semua variabel</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200 font-mono">
+                    <span class="bg-emerald-500 text-white px-2 py-0.5 rounded text-[10px] font-bold">GET</span>
+                    <span class="text-slate-700">/api/rules</span>
+                    <span class="text-slate-400 ml-auto">Seluruh basis aturan inferensi pakar agronomi</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200 font-mono">
+                    <span class="bg-emerald-500 text-white px-2 py-0.5 rounded text-[10px] font-bold">GET</span>
+                    <span class="text-slate-700">/api/evaluate</span>
+                    <span class="text-slate-400 ml-auto">Evaluasi komprehensif MAE, RMSE, MAPE, dan Pearson-r</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Referensi Ilmiah -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-6 h-6 bg-rose-100 text-rose-700 rounded-full text-xs font-bold flex items-center justify-center">5</span>
+            Referensi Ilmiah & Dasar Kepakaran
+        </h2>
+        <div class="space-y-2 text-xs text-slate-600">
+            <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-indigo-400 border-r border-t border-b border-slate-200">
+                Zadeh, L. A. (1965). <em>Fuzzy sets</em>. Information and Control, 8(3), 338–353.
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-indigo-400 border-r border-t border-b border-slate-200">
+                Mamdani, E. H., & Assilian, S. (1975). <em>An experiment in linguistic synthesis with a fuzzy logic controller</em>. International Journal of Man-Machine Studies, 7(1), 1–13.
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-indigo-400 border-r border-t border-b border-slate-200">
+                Takagi, T., & Sugeno, M. (1985). <em>Fuzzy identification of systems</em>. IEEE Transactions on Systems, Man, and Cybernetics, 15(1), 116–132.
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-emerald-400 border-r border-t border-b border-slate-200">
+                Balai Penelitian Tanah Kementan RI. (2019). <em>Rekomendasi Pemupukan N, P, dan K pada Padi Sawah Spesifik Lokasi (PUTS & KATAM)</em>. Bogor: Badan Litbangtan.
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg border-l-4 border-emerald-400 border-r border-t border-b border-slate-200">
+                Marini, et al. (2020). <em>Fuzzy logic-based fertilizer recommendation system for paddy</em>. Journal of Agrotechnology, 15(2), 112-124.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

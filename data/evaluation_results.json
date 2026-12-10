@@ -1,0 +1,692 @@
+{
+  "total_scenarios": 20,
+<<<<<<< Updated upstream
+  "evaluated_at": "2026-12-10 19:46:24",
+=======
+  "evaluated_at": "2026-11-26 22:35:04",
+>>>>>>> Stashed changes
+  "mamdani": {
+    "by_variable": {
+      "urea": {
+        "mae": 36.94,
+        "rmse": 51.45,
+        "mape": 18.83,
+        "pearson_r": 0.8493,
+        "acc_within_10_pct": 35.0,
+        "acc_within_15_pct": 60.0
+      },
+      "sp36": {
+        "mae": 12.1,
+        "rmse": 14.96,
+        "mape": 12.27,
+        "pearson_r": 0.9614,
+        "acc_within_10_pct": 60.0,
+        "acc_within_15_pct": 80.0
+      },
+      "kcl": {
+        "mae": 8.31,
+        "rmse": 10.84,
+        "mape": 12.75,
+        "pearson_r": 0.9747,
+        "acc_within_10_pct": 70.0,
+        "acc_within_15_pct": 90.0
+      },
+      "dolomite": {
+        "mae": 101.29,
+        "rmse": 134.53,
+        "mape": 50.12,
+        "pearson_r": 0.9737,
+        "acc_within_10_pct": 15.0,
+        "acc_within_15_pct": 20.0
+      }
+    },
+    "overall_mae": 39.66,
+    "overall_rmse": 52.95,
+    "overall_mape": 23.49,
+    "global_correlation": 0.9652,
+    "latency": {
+<<<<<<< Updated upstream
+      "mean_ms": 2.409,
+      "min_ms": 1.361,
+      "max_ms": 4.591
+=======
+      "mean_ms": 26.182,
+      "min_ms": 2.97,
+      "max_ms": 432.443
+>>>>>>> Stashed changes
+    }
+  },
+  "sugeno": {
+    "by_variable": {
+      "urea": {
+        "mae": 32.58,
+        "rmse": 47.33,
+        "mape": 16.88,
+        "pearson_r": 0.8416,
+        "acc_within_10_pct": 50.0,
+        "acc_within_15_pct": 65.0
+      },
+      "sp36": {
+        "mae": 12.75,
+        "rmse": 22.44,
+        "mape": 13.17,
+        "pearson_r": 0.8979,
+        "acc_within_10_pct": 75.0,
+        "acc_within_15_pct": 80.0
+      },
+      "kcl": {
+        "mae": 17.11,
+        "rmse": 28.74,
+        "mape": 24.85,
+        "pearson_r": 0.8719,
+        "acc_within_10_pct": 60.0,
+        "acc_within_15_pct": 75.0
+      },
+      "dolomite": {
+        "mae": 53.2,
+        "rmse": 102.25,
+        "mape": 16.27,
+        "pearson_r": 0.9697,
+        "acc_within_10_pct": 70.0,
+        "acc_within_15_pct": 80.0
+      }
+    },
+    "overall_mae": 28.91,
+    "overall_rmse": 50.19,
+    "overall_mape": 17.79,
+    "global_correlation": 0.9623,
+    "latency": {
+<<<<<<< Updated upstream
+      "mean_ms": 0.146,
+      "min_ms": 0.073,
+      "max_ms": 0.45
+=======
+      "mean_ms": 0.253,
+      "min_ms": 0.134,
+      "max_ms": 0.765
+>>>>>>> Stashed changes
+    }
+  },
+  "comparisons": [
+    {
+      "id": "SC-01",
+      "location": "Indramayu, Jawa Barat (Sawah Irigasi Teknis)",
+      "inputs": {
+        "ph": 6.3,
+        "moisture": 75.0,
+        "n_level": 50.0,
+        "p_level": 30.0,
+        "k_level": 12.0
+      },
+      "expert": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 120.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 125.11,
+        "dolomite": 52.13
+      },
+      "sugeno": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 125.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-02",
+      "location": "Subang, Jawa Barat (Lahan Masam Masif)",
+      "inputs": {
+        "ph": 4.6,
+        "moisture": 70.0,
+        "n_level": 25.0,
+        "p_level": 10.0,
+        "k_level": 15.0
+      },
+      "expert": {
+        "urea": 240.0,
+        "sp36": 165.0,
+        "kcl": 110.0,
+        "dolomite": 850.0
+      },
+      "mamdani": {
+        "urea": 256.86,
+        "sp36": 172.07,
+        "kcl": 126.24,
+        "dolomite": 1112.61
+      },
+      "sugeno": {
+        "urea": 247.9,
+        "sp36": 165.0,
+        "kcl": 125.0,
+        "dolomite": 900.0
+      }
+    },
+    {
+      "id": "SC-03",
+      "location": "Klaten, Jawa Tengah (Grumusol Subur)",
+      "inputs": {
+        "ph": 6.8,
+        "moisture": 80.0,
+        "n_level": 80.0,
+        "p_level": 48.0,
+        "k_level": 42.0
+      },
+      "expert": {
+        "urea": 80.0,
+        "sp36": 40.0,
+        "kcl": 35.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 58.16,
+        "sp36": 26.96,
+        "kcl": 22.41,
+        "dolomite": 52.13
+      },
+      "sugeno": {
+        "urea": 65.0,
+        "sp36": 35.0,
+        "kcl": 25.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-04",
+      "location": "Gunungkidul, D.I. Yogyakarta (Lahan Kapur / Basa)",
+      "inputs": {
+        "ph": 8.0,
+        "moisture": 55.0,
+        "n_level": 35.0,
+        "p_level": 15.0,
+        "k_level": 20.0
+      },
+      "expert": {
+        "urea": 210.0,
+        "sp36": 115.0,
+        "kcl": 85.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 338.84,
+        "sp36": 100.0,
+        "kcl": 99.08,
+        "dolomite": 52.13
+      },
+      "sugeno": {
+        "urea": 330.0,
+        "sp36": 100.0,
+        "kcl": 102.27,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-05",
+      "location": "Lombok Tengah, NTB (Lahan Kering / Tadah Hujan)",
+      "inputs": {
+        "ph": 6.5,
+        "moisture": 28.0,
+        "n_level": 20.0,
+        "p_level": 25.0,
+        "k_level": 32.0
+      },
+      "expert": {
+        "urea": 180.0,
+        "sp36": 95.0,
+        "kcl": 70.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 75.0,
+        "dolomite": 52.13
+      },
+      "sugeno": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 0.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-06",
+      "location": "Riau (Lahan Pasang Surut / Pirit Masam)",
+      "inputs": {
+        "ph": 3.8,
+        "moisture": 90.0,
+        "n_level": 15.0,
+        "p_level": 8.0,
+        "k_level": 10.0
+      },
+      "expert": {
+        "urea": 230.0,
+        "sp36": 170.0,
+        "kcl": 125.0,
+        "dolomite": 1200.0
+      },
+      "mamdani": {
+        "urea": 279.07,
+        "sp36": 173.04,
+        "kcl": 129.26,
+        "dolomite": 1121.9
+      },
+      "sugeno": {
+        "urea": 265.0,
+        "sp36": 165.0,
+        "kcl": 125.0,
+        "dolomite": 900.0
+      }
+    },
+    {
+      "id": "SC-07",
+      "location": "Sidrap, Sulawesi Selatan (Sentra Padi Produktif)",
+      "inputs": {
+        "ph": 6.4,
+        "moisture": 65.0,
+        "n_level": 55.0,
+        "p_level": 32.0,
+        "k_level": 30.0
+      },
+      "expert": {
+        "urea": 195.0,
+        "sp36": 95.0,
+        "kcl": 75.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 75.0,
+        "dolomite": 52.13
+      },
+      "sugeno": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 75.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-08",
+      "location": "Karawang, Jawa Barat (Intensifikasi Tinggi)",
+      "inputs": {
+        "ph": 6.2,
+        "moisture": 92.0,
+        "n_level": 20.0,
+        "p_level": 35.0,
+        "k_level": 25.0
+      },
+      "expert": {
+        "urea": 310.0,
+        "sp36": 90.0,
+        "kcl": 85.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 346.07,
+        "sp36": 100.0,
+        "kcl": 75.0,
+        "dolomite": 52.13
+      },
+      "sugeno": {
+        "urea": 330.0,
+        "sp36": 100.0,
+        "kcl": 75.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-09",
+      "location": "Lampung Tengah (Podsolik Merah Kuning)",
+      "inputs": {
+        "ph": 5.2,
+        "moisture": 60.0,
+        "n_level": 40.0,
+        "p_level": 22.0,
+        "k_level": 8.0
+      },
+      "expert": {
+        "urea": 220.0,
+        "sp36": 120.0,
+        "kcl": 125.0,
+        "dolomite": 400.0
+      },
+      "mamdani": {
+        "urea": 260.99,
+        "sp36": 100.0,
+        "kcl": 129.26,
+        "dolomite": 399.99
+      },
+      "sugeno": {
+        "urea": 265.0,
+        "sp36": 100.0,
+        "kcl": 125.0,
+        "dolomite": 400.0
+      }
+    },
+    {
+      "id": "SC-10",
+      "location": "Banyuwangi, Jawa Timur (Regosol Vulkanik)",
+      "inputs": {
+        "ph": 6.6,
+        "moisture": 70.0,
+        "n_level": 50.0,
+        "p_level": 52.0,
+        "k_level": 48.0
+      },
+      "expert": {
+        "urea": 190.0,
+        "sp36": 45.0,
+        "kcl": 40.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 200.0,
+        "sp36": 26.96,
+        "kcl": 19.25,
+        "dolomite": 52.13
+      },
+      "sugeno": {
+        "urea": 200.0,
+        "sp36": 35.0,
+        "kcl": 25.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-11",
+      "location": "Merauke, Papua Selatan (Lahan Cetak Sawah Baru)",
+      "inputs": {
+        "ph": 5.4,
+        "moisture": 75.0,
+        "n_level": 12.0,
+        "p_level": 9.0,
+        "k_level": 11.0
+      },
+      "expert": {
+        "urea": 300.0,
+        "sp36": 160.0,
+        "kcl": 120.0,
+        "dolomite": 350.0
+      },
+      "mamdani": {
+        "urea": 336.15,
+        "sp36": 172.07,
+        "kcl": 125.11,
+        "dolomite": 399.99
+      },
+      "sugeno": {
+        "urea": 330.0,
+        "sp36": 165.0,
+        "kcl": 125.0,
+        "dolomite": 400.0
+      }
+    },
+    {
+      "id": "SC-12",
+      "location": "Sragen, Jawa Tengah (Aluvial Irigasi Pompanisasi)",
+      "inputs": {
+        "ph": 6.1,
+        "moisture": 35.0,
+        "n_level": 45.0,
+        "p_level": 12.0,
+        "k_level": 28.0
+      },
+      "expert": {
+        "urea": 170.0,
+        "sp36": 140.0,
+        "kcl": 75.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 61.73,
+        "sp36": 171.31,
+        "kcl": 75.0,
+        "dolomite": 222.08
+      },
+      "sugeno": {
+        "urea": 65.0,
+        "sp36": 165.0,
+        "kcl": 0.0,
+        "dolomite": 64.02
+      }
+    },
+    {
+      "id": "SC-13",
+      "location": "Tanah Bumbu, Kalimantan Selatan (Lahan Pasca Tambang / Asam)",
+      "inputs": {
+        "ph": 4.2,
+        "moisture": 68.0,
+        "n_level": 15.0,
+        "p_level": 14.0,
+        "k_level": 9.0
+      },
+      "expert": {
+        "urea": 235.0,
+        "sp36": 165.0,
+        "kcl": 125.0,
+        "dolomite": 1050.0
+      },
+      "mamdani": {
+        "urea": 262.19,
+        "sp36": 171.67,
+        "kcl": 126.9,
+        "dolomite": 1121.9
+      },
+      "sugeno": {
+        "urea": 248.75,
+        "sp36": 165.0,
+        "kcl": 125.0,
+        "dolomite": 900.0
+      }
+    },
+    {
+      "id": "SC-14",
+      "location": "Sigi, Sulawesi Tengah (Lembah Palu)",
+      "inputs": {
+        "ph": 7.4,
+        "moisture": 62.0,
+        "n_level": 50.0,
+        "p_level": 38.0,
+        "k_level": 25.0
+      },
+      "expert": {
+        "urea": 195.0,
+        "sp36": 85.0,
+        "kcl": 80.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 75.0,
+        "dolomite": 61.41
+      },
+      "sugeno": {
+        "urea": 200.0,
+        "sp36": 0.0,
+        "kcl": 75.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-15",
+      "location": "Deli Serdang, Sumatera Utara (Tanah Sawah Subur)",
+      "inputs": {
+        "ph": 6.3,
+        "moisture": 78.0,
+        "n_level": 70.0,
+        "p_level": 32.0,
+        "k_level": 45.0
+      },
+      "expert": {
+        "urea": 110.0,
+        "sp36": 90.0,
+        "kcl": 45.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 138.99,
+        "sp36": 100.0,
+        "kcl": 20.74,
+        "dolomite": 52.13
+      },
+      "sugeno": {
+        "urea": 143.75,
+        "sp36": 100.0,
+        "kcl": 25.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-16",
+      "location": "Kupang, NTT (Lahan Semi-Arid Kering)",
+      "inputs": {
+        "ph": 7.1,
+        "moisture": 20.0,
+        "n_level": 25.0,
+        "p_level": 28.0,
+        "k_level": 24.0
+      },
+      "expert": {
+        "urea": 160.0,
+        "sp36": 95.0,
+        "kcl": 65.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 75.0,
+        "dolomite": 63.58
+      },
+      "sugeno": {
+        "urea": 200.0,
+        "sp36": 100.0,
+        "kcl": 0.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-17",
+      "location": "Banjar, Kalimantan Selatan (Lahan Rawa Lebak)",
+      "inputs": {
+        "ph": 5.0,
+        "moisture": 95.0,
+        "n_level": 22.0,
+        "p_level": 15.0,
+        "k_level": 18.0
+      },
+      "expert": {
+        "urea": 280.0,
+        "sp36": 150.0,
+        "kcl": 110.0,
+        "dolomite": 500.0
+      },
+      "mamdani": {
+        "urea": 303.73,
+        "sp36": 167.69,
+        "kcl": 125.57,
+        "dolomite": 825.0
+      },
+      "sugeno": {
+        "urea": 301.11,
+        "sp36": 165.0,
+        "kcl": 125.0,
+        "dolomite": 650.0
+      }
+    },
+    {
+      "id": "SC-18",
+      "location": "Cianjur, Jawa Barat (Sawah Dataran Tinggi)",
+      "inputs": {
+        "ph": 5.8,
+        "moisture": 72.0,
+        "n_level": 48.0,
+        "p_level": 14.0,
+        "k_level": 35.0
+      },
+      "expert": {
+        "urea": 200.0,
+        "sp36": 135.0,
+        "kcl": 75.0,
+        "dolomite": 150.0
+      },
+      "mamdani": {
+        "urea": 200.0,
+        "sp36": 169.97,
+        "kcl": 75.0,
+        "dolomite": 399.99
+      },
+      "sugeno": {
+        "urea": 200.0,
+        "sp36": 165.0,
+        "kcl": 75.0,
+        "dolomite": 400.0
+      }
+    },
+    {
+      "id": "SC-19",
+      "location": "Ngawi, Jawa Timur (Lumbung Padi Bengawan)",
+      "inputs": {
+        "ph": 6.5,
+        "moisture": 70.0,
+        "n_level": 35.0,
+        "p_level": 26.0,
+        "k_level": 14.0
+      },
+      "expert": {
+        "urea": 230.0,
+        "sp36": 105.0,
+        "kcl": 115.0,
+        "dolomite": 0.0
+      },
+      "mamdani": {
+        "urea": 338.84,
+        "sp36": 100.0,
+        "kcl": 126.24,
+        "dolomite": 52.13
+      },
+      "sugeno": {
+        "urea": 330.0,
+        "sp36": 100.0,
+        "kcl": 125.0,
+        "dolomite": 0.0
+      }
+    },
+    {
+      "id": "SC-20",
+      "location": "Tapin, Kalimantan Selatan (Gambut Dangkal)",
+      "inputs": {
+        "ph": 4.4,
+        "moisture": 85.0,
+        "n_level": 30.0,
+        "p_level": 8.0,
+        "k_level": 7.0
+      },
+      "expert": {
+        "urea": 240.0,
+        "sp36": 165.0,
+        "kcl": 130.0,
+        "dolomite": 950.0
+      },
+      "mamdani": {
+        "urea": 271.98,
+        "sp36": 173.04,
+        "kcl": 129.26,
+        "dolomite": 1121.9
+      },
+      "sugeno": {
+        "urea": 265.0,
+        "sp36": 165.0,
+        "kcl": 125.0,
+        "dolomite": 900.0
+      }
+    }
+  ]
+}

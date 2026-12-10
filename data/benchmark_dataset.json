@@ -1,0 +1,142 @@
+[
+  {
+    "id": "SC-01",
+    "location": "Indramayu, Jawa Barat (Sawah Irigasi Teknis)",
+    "description": "Kondisi tanah optimal dengan N sedang, P sedang, K rendah",
+    "inputs": {"ph": 6.3, "moisture": 75.0, "n_level": 50.0, "p_level": 30.0, "k_level": 12.0},
+    "expert_benchmark": {"urea": 200.0, "sp36": 100.0, "kcl": 120.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-02",
+    "location": "Subang, Jawa Barat (Lahan Masam Masif)",
+    "description": "Tanah masam tinggi fiksasi fosfat, N rendah",
+    "inputs": {"ph": 4.6, "moisture": 70.0, "n_level": 25.0, "p_level": 10.0, "k_level": 15.0},
+    "expert_benchmark": {"urea": 240.0, "sp36": 165.0, "kcl": 110.0, "dolomite": 850.0}
+  },
+  {
+    "id": "SC-03",
+    "location": "Klaten, Jawa Tengah (Grumusol Subur)",
+    "description": "Status N tinggi karena bekas pupuk kandang, P tinggi, K cukup",
+    "inputs": {"ph": 6.8, "moisture": 80.0, "n_level": 80.0, "p_level": 48.0, "k_level": 42.0},
+    "expert_benchmark": {"urea": 80.0, "sp36": 40.0, "kcl": 35.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-04",
+    "location": "Gunungkidul, D.I. Yogyakarta (Lahan Kapur / Basa)",
+    "description": "Tanah alkali/basa, kelembapan moderat, P terikat Ca",
+    "inputs": {"ph": 8.0, "moisture": 55.0, "n_level": 35.0, "p_level": 15.0, "k_level": 20.0},
+    "expert_benchmark": {"urea": 210.0, "sp36": 115.0, "kcl": 85.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-05",
+    "location": "Lombok Tengah, NTB (Lahan Kering / Tadah Hujan)",
+    "description": "Kelembapan rendah, N rendah, K sedang, risiko stres osmotik",
+    "inputs": {"ph": 6.5, "moisture": 28.0, "n_level": 20.0, "p_level": 25.0, "k_level": 32.0},
+    "expert_benchmark": {"urea": 180.0, "sp36": 95.0, "kcl": 70.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-06",
+    "location": "Riau (Lahan Pasang Surut / Pirit Masam)",
+    "description": "pH sangat masam ekstrem, butuh dolomit tinggi, P defisit",
+    "inputs": {"ph": 3.8, "moisture": 90.0, "n_level": 15.0, "p_level": 8.0, "k_level": 10.0},
+    "expert_benchmark": {"urea": 230.0, "sp36": 170.0, "kcl": 125.0, "dolomite": 1200.0}
+  },
+  {
+    "id": "SC-07",
+    "location": "Sidrap, Sulawesi Selatan (Sentra Padi Produktif)",
+    "description": "Kondisi sangat ideal, N sedang, P sedang, K sedang",
+    "inputs": {"ph": 6.4, "moisture": 65.0, "n_level": 55.0, "p_level": 32.0, "k_level": 30.0},
+    "expert_benchmark": {"urea": 195.0, "sp36": 95.0, "kcl": 75.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-08",
+    "location": "Karawang, Jawa Barat (Intensifikasi Tinggi)",
+    "description": "Kondisi jenuh air/macak-macak, N miskin, P cukup",
+    "inputs": {"ph": 6.2, "moisture": 92.0, "n_level": 20.0, "p_level": 35.0, "k_level": 25.0},
+    "expert_benchmark": {"urea": 310.0, "sp36": 90.0, "kcl": 85.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-09",
+    "location": "Lampung Tengah (Podsolik Merah Kuning)",
+    "description": "pH agak masam, K sangat rendah, butuh pupuk kalium",
+    "inputs": {"ph": 5.2, "moisture": 60.0, "n_level": 40.0, "p_level": 22.0, "k_level": 8.0},
+    "expert_benchmark": {"urea": 220.0, "sp36": 120.0, "kcl": 125.0, "dolomite": 400.0}
+  },
+  {
+    "id": "SC-10",
+    "location": "Banyuwangi, Jawa Timur (Regosol Vulkanik)",
+    "description": "Tanah kaya P dan K dari abu vulkanik, N sedang",
+    "inputs": {"ph": 6.6, "moisture": 70.0, "n_level": 50.0, "p_level": 52.0, "k_level": 48.0},
+    "expert_benchmark": {"urea": 190.0, "sp36": 45.0, "kcl": 40.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-11",
+    "location": "Merauke, Papua Selatan (Lahan Cetak Sawah Baru)",
+    "description": "Hara N, P, K serba rendah, butuh pemupukan dasar tinggi",
+    "inputs": {"ph": 5.4, "moisture": 75.0, "n_level": 12.0, "p_level": 9.0, "k_level": 11.0},
+    "expert_benchmark": {"urea": 300.0, "sp36": 160.0, "kcl": 120.0, "dolomite": 350.0}
+  },
+  {
+    "id": "SC-12",
+    "location": "Sragen, Jawa Tengah (Aluvial Irigasi Pompanisasi)",
+    "description": "Kering musiman, N sedang, P rendah",
+    "inputs": {"ph": 6.1, "moisture": 35.0, "n_level": 45.0, "p_level": 12.0, "k_level": 28.0},
+    "expert_benchmark": {"urea": 170.0, "sp36": 140.0, "kcl": 75.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-13",
+    "location": "Tanah Bumbu, Kalimantan Selatan (Lahan Pasca Tambang / Asam)",
+    "description": "Kondisi masam pH 4.2, hara N dan K sangat minim",
+    "inputs": {"ph": 4.2, "moisture": 68.0, "n_level": 15.0, "p_level": 14.0, "k_level": 9.0},
+    "expert_benchmark": {"urea": 235.0, "sp36": 165.0, "kcl": 125.0, "dolomite": 1050.0}
+  },
+  {
+    "id": "SC-14",
+    "location": "Sigi, Sulawesi Tengah (Lembah Palu)",
+    "description": "pH agak basa 7.4, tanah lembap, N sedang, P cukup",
+    "inputs": {"ph": 7.4, "moisture": 62.0, "n_level": 50.0, "p_level": 38.0, "k_level": 25.0},
+    "expert_benchmark": {"urea": 195.0, "sp36": 85.0, "kcl": 80.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-15",
+    "location": "Deli Serdang, Sumatera Utara (Tanah Sawah Subur)",
+    "description": "N cukup tinggi, P sedang, K tinggi",
+    "inputs": {"ph": 6.3, "moisture": 78.0, "n_level": 70.0, "p_level": 32.0, "k_level": 45.0},
+    "expert_benchmark": {"urea": 110.0, "sp36": 90.0, "kcl": 45.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-16",
+    "location": "Kupang, NTT (Lahan Semi-Arid Kering)",
+    "description": "Kering parah, kadar air tanah 20%, butuh aplikasi hati-hati",
+    "inputs": {"ph": 7.1, "moisture": 20.0, "n_level": 25.0, "p_level": 28.0, "k_level": 24.0},
+    "expert_benchmark": {"urea": 160.0, "sp36": 95.0, "kcl": 65.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-17",
+    "location": "Banjar, Kalimantan Selatan (Lahan Rawa Lebak)",
+    "description": "Tergenang jenuh 95%, N rendah karena pencucian, pH 5.0",
+    "inputs": {"ph": 5.0, "moisture": 95.0, "n_level": 22.0, "p_level": 15.0, "k_level": 18.0},
+    "expert_benchmark": {"urea": 280.0, "sp36": 150.0, "kcl": 110.0, "dolomite": 500.0}
+  },
+  {
+    "id": "SC-18",
+    "location": "Cianjur, Jawa Barat (Sawah Dataran Tinggi)",
+    "description": "Suhu sejuk, kelembapan ideal 72%, P rendah, N sedang",
+    "inputs": {"ph": 5.8, "moisture": 72.0, "n_level": 48.0, "p_level": 14.0, "k_level": 35.0},
+    "expert_benchmark": {"urea": 200.0, "sp36": 135.0, "kcl": 75.0, "dolomite": 150.0}
+  },
+  {
+    "id": "SC-19",
+    "location": "Ngawi, Jawa Timur (Lumbung Padi Bengawan)",
+    "description": "pH 6.5, N sedang-rendah, P sedang, K rendah",
+    "inputs": {"ph": 6.5, "moisture": 70.0, "n_level": 35.0, "p_level": 26.0, "k_level": 14.0},
+    "expert_benchmark": {"urea": 230.0, "sp36": 105.0, "kcl": 115.0, "dolomite": 0.0}
+  },
+  {
+    "id": "SC-20",
+    "location": "Tapin, Kalimantan Selatan (Gambut Dangkal)",
+    "description": "pH 4.4, K defisit parah, P sangat rendah terikat organik",
+    "inputs": {"ph": 4.4, "moisture": 85.0, "n_level": 30.0, "p_level": 8.0, "k_level": 7.0},
+    "expert_benchmark": {"urea": 240.0, "sp36": 165.0, "kcl": 130.0, "dolomite": 950.0}
+  }
+]
